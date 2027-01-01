@@ -51,16 +51,17 @@ Releases are **tag-driven**. One command bumps the version, rolls the
 changelog, commits, tags, and pushes — then CI builds every OS and
 publishes the GitHub Release. You do not build or upload anything by hand.
 
-1. Make sure the branch is clean and green (`npm run typecheck`, and CI
-   on the latest commit is passing). Land all release-worthy changes
-   first, with notes under `## [Unreleased]` in `CHANGELOG.md`.
+1. Make sure `main` is clean and green (`npm run typecheck`, `npm test`,
+   `npm run audit:check`, and CI on the latest commit is passing). Land
+   all release-worthy changes first, with notes under `## [Unreleased]`
+   in `CHANGELOG.md`.
 2. Run the release script with the bump type:
    ```bash
    npm run release          # patch (X.Y.Z+1) — the default
    npm run release:minor    # X.Y+1.0
    npm run release:major    # X+1.0.0
    # or an exact version:
-   bash scripts/release.sh 1.4.0
+   bash scripts/release.sh 2.1.0
    ```
    This (see `scripts/release.sh`):
    - refuses to run on a dirty tree,
@@ -77,6 +78,23 @@ publishes the GitHub Release. You do not build or upload anything by hand.
    - flips the release **public** once all three OSes succeed.
 4. Watch it at <https://github.com/opensourcebharat/lekhini/actions>.
    When green, the release is live and installed apps will auto-update.
+
+### Releasing a version already set in `package.json` (e.g., `v2.0.0`)
+
+If `package.json` and `CHANGELOG.md` already carry the target version
+(so you do not want `scripts/release.sh` to bump the version again), tag
+`main` directly after merging:
+
+```bash
+git checkout main
+git pull origin main
+git tag -a v2.0.0 -m "Lekhini v2.0.0"
+git push origin v2.0.0
+```
+
+Pushing the `v2.0.0` tag triggers `.github/workflows/release.yml` to build
+all three OS installers, upload them to a draft GitHub Release, and
+promote it to **Latest** once every OS build passes.
 
 ### macOS signing & notarization
 

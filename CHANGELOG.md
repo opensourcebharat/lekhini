@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] — 2027-01-02
+
+> **Note:** `v2.0.0` is now the **latest supported version**. All older versions (`1.x` and earlier) are **deprecated** and no longer maintained.
+
+### Breaking changes & Deprecations
+- **Deprecated `1.x` line** — `2.x` is the sole actively supported release line (see [SECURITY.md](./SECURITY.md)).
+- **Removed Ollama / local-RAG runtime completely** — replaced with a 100% Bring-Your-Own-LLM (BYO-LLM) architecture using OAuth 2.0 PKCE or API keys stored in the OS keychain (`safeStorage`).
+
+### Rendering & Input Engine (new)
+- **Low-latency 3-layer canvas architecture** (`CommittedLayer`, `LiveLayer`, `HudLayer`) with native DPR scaling.
+- `WeakMap`-backed `ItemCache` for `Path2D` outlines and tight-cropped offscreen pencil grain bitmaps.
+- Incremental `LiveLayer` drawing with dirty-rect clearing, `pointerrawupdate` + coalesced/predicted pointer events, **1€ (One-Euro) adaptive input filter**, and hardware stylus pressure support.
+- Dedicated `HudLayer` for selection handles, snip marching-ants, and a glowing fading **Laser Pointer (`Z`)**.
+
+### UI & Multi-Screen Positioning (new)
+- Translucent floating glassmorphic toolbar with **System / Light / Dark** themes and **`lucide-solid`** icons.
+- Display-relative anchor positioning with **magnetic edge snapping**, automatic compact density on smaller/scaled displays, and inward-opening flyouts/drawers.
+- **On-Cursor Radial Quick Wheel** — right-click in draw mode to switch tools and colors instantly.
+
+### BYO-LLM Auth & Visual Canvas Agent (new)
+- **OAuth 2.0 PKCE** loopback sign-in for **OpenRouter** and **Google Gemini**, plus **BYO API Keys** for **Gemini**, **OpenAI**, **Anthropic**, **DeepSeek**, **Sarvam AI**, and **Custom OpenAI-Compatible** endpoints.
+- Tool-calling **Visual Canvas Agent** (`draw_annotations`, `extract_to_clipboard`, `clear_ai_annotations`) that draws numbered callouts, highlights, arrows, and chart levels directly onto the live overlay (with 1-click Undo) and extracts clean code/tables/LaTeX to clipboard. See [docs/AI.md](./docs/AI.md).
+
+### Security & Platform Compliance
+- Upgraded to **Electron 45+**, **SolidJS 1.9.21**, and **`@google/genai`** with 0 high/critical production vulnerabilities (`npm run audit:check`).
+- Enforced `sandbox: true`, `contextIsolation: true`, strict production CSP (`connect-src 'none'`), DOMPurify Markdown sanitization, IPC sender/path allowlisting, hardened macOS entitlements, and Vitest automated test suite.
+- Upgraded GitHub Actions CI & Release workflows to `actions/checkout@v6`, `actions/setup-node@v6`, and `actions/setup-python@v6` (SHA-256 repository and Node.js 24 support).
+
 ## [1.2.0] — 2026-07-08
 
 ### Toolbar redesign (new)
@@ -139,7 +167,8 @@ Made in India.
 - macOS (signed/notarized .dmg via electron-builder).
 - Windows and Linux build targets are wired but unsigned.
 
-[Unreleased]: https://github.com/opensourcebharat/lekhini/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/opensourcebharat/lekhini/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/opensourcebharat/lekhini/releases/tag/v2.0.0
 [1.2.0]: https://github.com/opensourcebharat/lekhini/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/opensourcebharat/lekhini/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/opensourcebharat/lekhini/compare/v1.0.0...v1.1.0
