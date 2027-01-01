@@ -115,3 +115,7 @@ linux:
       Name: Lekhini
       Comment: Cross-platform on-screen annotation overlay with BYO-LLM visual AI
       Categories: Graphics;Utility;Education;
+
+deb:
+  packageName: lekhini
+  artifactName: lekhini_${version}_${arch}.${ext}
