@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Lekhini Overlay</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100vw;
+        height: 100vh;
+        background: transparent;
+        overflow: hidden;
+        font-family: system-ui, -apple-system, "SF Pro Text", "Segoe UI Variable", "Segoe UI", Roboto, Ubuntu, sans-serif;
+      }
+      #root, .overlay-root {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+      }
+      canvas {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: transparent;
+      }
+      .board {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .capture-surface {
+        position: absolute;
+        inset: 0;
+        background: transparent;
+        cursor: crosshair;
+      }
+      .capture-surface[data-draw='false'] {
+        display: none;
+      }
+      .capture-surface[data-tool='hand'] { cursor: grab; }
+      .capture-surface[data-tool='hand']:active { cursor: grabbing; }
+      .capture-surface[data-tool='text'] { cursor: text; }
+
+      .text-prompt {
+        position: absolute;
+        background: rgba(18, 18, 22, 0.88);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        color: #f4f4f5;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 10px;
+        padding: 7px 11px;
+        font-size: 14px;
+        outline: none;
+        min-width: 190px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+      }
+
+      .snip-actions {
+        position: absolute;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        background: rgba(18, 18, 22, 0.88);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 12px;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        font-size: 12px;
+        line-height: 1;
+        z-index: 50;
+        animation: popIn 0.15s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      @keyframes popIn {
+        from { opacity: 0; transform: translateY(-3px) scale(0.96); }
+        to   { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .snip-divider {
+        width: 1px;
+        height: 18px;
+        background: rgba(255, 255, 255, 0.14);
+        margin: 0 2px;
+      }
+      .snip-action {
+        appearance: none;
+        background: transparent;
+        color: #ececef;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        padding: 7px 11px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.12s, color 0.12s, transform 0.1s;
+      }
+      .snip-action:hover { background: rgba(255, 255, 255, 0.1); }
+      .snip-action:active { transform: scale(0.97); }
+      .snip-action[disabled] { opacity: 0.55; cursor: progress; }
+      .snip-action-primary {
+        background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+        color: #ffffff;
+        font-weight: 600;
+      }
+      .snip-action-primary:hover { filter: brightness(1.08); background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%); }
+      .snip-action-ai {
+        background: rgba(139, 92, 246, 0.22);
+        color: #ddd6fe;
+        border-color: rgba(139, 92, 246, 0.38);
+        font-weight: 600;
+      }
+      .snip-action-ai:hover {
+        background: rgba(139, 92, 246, 0.36);
+        color: #ffffff;
+      }
+      .snip-action-quiet {
+        color: rgba(236, 236, 239, 0.65);
+        padding: 7px 9px;
+      }
+      .snip-action-quiet:hover { color: #ffffff; }
+
+      /* On-cursor Radial Quick Wheel */
+      .radial-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+      }
+      .radial-wheel {
+        position: absolute;
+        animation: popIn 0.14s cubic-bezier(0.2, 0.85, 0.25, 1);
+      }
+      .radial-ring {
+        position: absolute;
+        inset: 6px;
+        border-radius: 50%;
+        background: rgba(18, 18, 22, 0.78);
+        backdrop-filter: blur(20px) saturate(160%);
+        -webkit-backdrop-filter: blur(20px) saturate(160%);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+      .radial-node {
+        position: absolute;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid transparent;
+        background: rgba(255, 255, 255, 0.06);
+        color: #e4e4e7;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+        transition: transform 0.12s, background 0.12s, color 0.12s;
+      }
+      .radial-node:hover {
+        background: rgba(255, 255, 255, 0.16);
+        color: #ffffff;
+        transform: scale(1.1);
+      }
+      .radial-node.active {
+        background: #3b82f6;
+        color: #ffffff;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+      }
+      .radial-node svg { width: 18px; height: 18px; }
+      .radial-center {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .radial-colors {
+        display: grid;
+        grid-template-columns: repeat(3, 14px);
+        gap: 5px;
+      }
+      .radial-swatch {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(255, 255, 255, 0.45);
+        padding: 0;
+        cursor: pointer;
+        transition: transform 0.1s;
+      }
+      .radial-swatch:hover { transform: scale(1.22); }
+      .radial-swatch.active { box-shadow: 0 0 0 2px #ffffff; transform: scale(1.15); }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>
