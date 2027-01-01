@@ -99,6 +99,7 @@ nsis:
   shortcutName: Lekhini
 
 linux:
+  executableName: lekhini
   category: Graphics
   target:
     - target: AppImage
