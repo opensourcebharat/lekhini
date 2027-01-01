@@ -26,19 +26,16 @@ npm install
 npm run dev          # starts Vite + Electron with HMR
 ```
 
-Node 22 LTS is the supported version. Node 26 has a known Electron
-postinstall issue — see the note in [README.md](./README.md#running-locally).
+Node 22 LTS is the supported version. See [README.md](./README.md#running-locally--testing) for all dev, test, and build commands.
 
 ## Project layout
 
-See [README.md → Project layout](./README.md#project-layout) for the
-full file tree. The short version:
-
 - `src/main/` — Electron main process (window factories, hub state,
-  hotkeys, capture, persistence)
-- `src/renderer/overlay/` — per-display transparent drawing surface
-- `src/renderer/toolbar/` — the floating toolbar UI (Solid.js)
-- `src/shared/` — types + constants shared between main and renderer
+  hotkeys, capture, persistence, security, and `ai/` BYO-LLM providers & agent)
+- `src/renderer/overlay/` — per-display transparent 3-layer drawing surface & tools
+- `src/renderer/toolbar/` — floating glassmorphic toolbar, settings & AI chat panel (SolidJS)
+- `src/renderer/flyout/` — floating color/submenu flyout window
+- `src/shared/` — types, profiles, and constants shared between main and renderer
 
 ## Reporting bugs
 
@@ -67,9 +64,11 @@ can be opened directly as PRs.
    convention: `feat/<short-description>`, `fix/<short-description>`,
    `docs/<short-description>`.
 2. Make your changes. Keep them focused — one logical change per PR.
-3. Run the typecheck before pushing:
+3. Run verification checks before pushing:
    ```bash
    npm run typecheck
+   npm test
+   npm run audit:check
    ```
 4. If you've changed CSS or interaction, verify your changes in the
    running app (`npm run dev`). Lekhini is a UI tool — typecheck
@@ -113,8 +112,10 @@ A maintainer will review your PR. We aim to respond within a week.
 
 ## Adding a new tool
 
-If you're adding a new drawing or annotation tool, see the
-**Adding a new tool** section in [README.md](./README.md#adding-a-new-tool).
+Drawing and annotation tools live under `src/renderer/overlay/tools/`
+(implement the `Tool` interface in `types.ts`, register it in
+`registry.ts`, and wire its toolbar entry in
+`src/renderer/toolbar/toolDefs.tsx` and `src/shared/toolGroups.ts`).
 
 ## Releases
 

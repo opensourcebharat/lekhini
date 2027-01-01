@@ -6,13 +6,16 @@ security issues in any of these surfaces seriously.
 
 ## Supported versions
 
-We support the latest minor release on the `1.x` line with security
-fixes. Older versions may be updated at the maintainers' discretion.
+**`2.x` (`v2.0.0+`) is the latest supported version** and receives active
+bug fixes and security updates. All older versions (`1.x` and earlier)
+are **deprecated (end of life)** and no longer supported — please upgrade
+to `2.x`.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 1.x     | ✅                 |
-| < 1.0   | ❌ (pre-release)   |
+| Version | Supported                       |
+| ------- | ------------------------------- |
+| 2.x     | ✅ Latest supported             |
+| 1.x     | ❌ Deprecated (end of life)     |
+| < 1.0   | ❌ Deprecated (pre-release)     |
 
 ## Reporting a vulnerability
 

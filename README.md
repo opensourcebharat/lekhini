@@ -6,6 +6,9 @@
 
 > लेखनी — Sanskrit for *"pen"*. A modern, ultra-responsive, open-source on-screen annotation overlay with BYO-LLM visual agentic AI for macOS, Windows, and Linux. A project of [Open Source Bharat](https://opensourcebharat.org).
 
+> [!IMPORTANT]
+> **Version Support:** **Lekhini `v2.0` (`2.x`)** is the latest supported version. All older versions (**`1.x` and earlier**) are **deprecated** and no longer receive updates or security fixes. See [SECURITY.md](./SECURITY.md) and [CHANGELOG.md](./CHANGELOG.md).
+
 ---
 
 ## What's New in v2.0
