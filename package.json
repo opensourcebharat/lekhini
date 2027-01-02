@@ -1,7 +1,7 @@
 {
   "name": "@opensourcebharat/lekhini",
   "productName": "Lekhini",
-  "version": "2.0.0",
+  "version": "2.0.2",
   "description": "Lekhini — modern cross-platform on-screen annotation overlay with BYO-LLM visual agentic AI for macOS, Windows, and Linux. MIT licensed. A project of opensourcebharat.org.",
   "license": "MIT",
   "homepage": "https://opensourcebharat.org",
