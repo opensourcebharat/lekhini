@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.2] — 2027-01-02
+
+### Fixed
+- Set `linux.executableName` and Linux `.deb` packaging metadata (`author.email`, `deb.packageName`, `deb.artifactName`) for AppImage and `.deb` builds.
+- Switched GitHub Actions macOS runner to `macos-15-intel` to avoid macOS arm64 runner pool starvation.
+
 ## [2.0.0] — 2027-01-02
 
 > **Note:** `v2.0.0` is now the **latest supported version**. All older versions (`1.x` and earlier) are **deprecated** and no longer maintained.
@@ -167,7 +173,8 @@ Made in India.
 - macOS (signed/notarized .dmg via electron-builder).
 - Windows and Linux build targets are wired but unsigned.
 
-[Unreleased]: https://github.com/opensourcebharat/lekhini/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/opensourcebharat/lekhini/compare/v2.0.2...HEAD
+[2.0.2]: https://github.com/opensourcebharat/lekhini/releases/tag/v2.0.2
 [2.0.0]: https://github.com/opensourcebharat/lekhini/releases/tag/v2.0.0
 [1.2.0]: https://github.com/opensourcebharat/lekhini/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/opensourcebharat/lekhini/compare/v1.1.0...v1.1.1
