@@ -22,7 +22,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest, ubuntu-latest]
+        # Use macos-15-intel to avoid GitHub-hosted macOS arm64 runner pool
+        # saturation; electron-builder still builds both arm64 and x64 DMGs/ZIPs.
+        # Switch back to macos-latest once arm64 capacity stabilizes (before Nov 2027).
+        os: [macos-15-intel, windows-latest, ubuntu-latest]
     env:
       # 'true' only when macOS signing secrets are configured — drives
       # whether we sign + notarize or produce a clean unsigned build.
